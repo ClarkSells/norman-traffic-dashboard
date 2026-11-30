@@ -23,8 +23,122 @@
 .joint-card .lab{color:var(--mint)}.joint-card h2{font-size:clamp(23px,2.7vw,43px);margin-top:17px}.joint-card p.joint-ends{color:var(--soft);margin-top:4px;font-size:16px}.leader-proofs{margin-top:17px}.leader-proofs button,.leader-index button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);padding:10px 0}.leader-proofs b{font-size:13px}.leader-proofs span,.leader-index small{font-size:12px;color:var(--soft)}.leader-proofs strong,.leader-score{margin-left:auto;font:600 13px var(--mono);color:var(--mint);white-space:nowrap}.leader-proofs button:hover,.leader-index button:hover{background:#24302d}.leader-index small{display:block}.leader-index b{font-size:15px}.ward-num{padding:6px 9px;background:var(--mint-bg);color:var(--mint);font:600 12px var(--mono)}
 @media(min-width:900px){body.mode-present{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}body.mode-present .shell{min-height:0;max-height:none;overflow:auto}body.mode-present .dock{position:relative;bottom:auto}}
 </style>
-</head>
-<body><a class="skip" href="#content">Skip to chapter</a>
+<style>#kn {--paper:#f8f5eb;--ink:#161913;--dim:#595c4f;--line:#cfcabd;--accent:#a52b1b;--white:#f8f5eb;--yellow:#f2cf55;position:fixed;inset:0;display:grid;grid-template-rows:1fr 52px;z-index:20000;background:#181913;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body:not(.kn-on) #kn{display:none}
+body.kn-on{overflow:hidden}
+body.kn-on>.mast,body.kn-on>.shell,body.kn-on>.dock,body.kn-on>.skip{visibility:hidden}
+#knFit{position:relative;overflow:hidden}
+#knStage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:center;overflow:hidden;background:var(--paper);color:var(--ink);display:block;padding:0;max-width:none;margin:0;isolation:isolate}
+#knStage.kn-dark{--paper:#181d17;--ink:#f8f4e6;--dim:#cac9b6;--line:#52584a;--accent:#f2cf55}
+.kn-cap,.kn-foot{position:absolute;left:77px;right:77px;display:flex;justify-content:space-between;align-items:center;z-index:4;font-family:Arial,sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;color:var(--dim)}
+.kn-cap{top:40px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.kn-cap b{color:var(--accent);margin:0 9px}
+.kn-foot{bottom:32px;font-size:14px;padding-top:17px;border-top:1px solid var(--line);letter-spacing:.10em}
+#knFolio{color:var(--ink)}
+#knContent{position:absolute;inset:109px 77px 87px;display:block}
+#kn p,#kn h1,#kn h2,#kn h3{margin:0}
+#kn h1{font-family:Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:-.057em;font-weight:400;line-height:.97}
+#kn h2,#kn h3{color:var(--ink)}
+#kn .k-head{font-size:86px}
+#kn .k-smallhead{font-size:72px}
+#kn .k-kicker{font-size:17px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+#kn .k-deck{font-size:28px;line-height:1.36;color:var(--dim);max-width:680px}
+#kn .k-mono{font:700 17px/1.3 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+#kn .k-serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+#kn .k-accent{color:var(--accent)}
+#kn .k-small{font-size:21px;line-height:1.34;color:var(--dim)}
+#kn .k-split{display:grid;grid-template-columns:1fr 1fr;gap:62px;height:100%}
+#kn .k-hero{position:relative;z-index:2;align-self:center;padding-top:11px}
+#kn .k-hero .k-kicker{margin-bottom:35px}
+#kn .k-hero .k-deck{margin-top:35px;max-width:595px}
+#kn .k-hero h1{font-size:118px}
+#kn .k-map{width:100%;height:100%;overflow:visible}
+#kn .k-mapwrap{min-width:0;min-height:0;position:relative}
+#kn .k-mapkey{position:absolute;right:10px;bottom:10px;color:var(--dim);font:700 13px/1.3 Arial;letter-spacing:.09em;text-transform:uppercase;text-align:right}
+#kn .k-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line)}
+#kn .k-metric{padding:25px 36px 26px;border-right:1px solid var(--line)}
+#kn .k-metric:first-child{padding-left:0}
+#kn .k-metric:last-child{border-right:0}
+#kn .k-value{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:88px;line-height:.94;letter-spacing:-.055em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#kn .k-label{color:var(--dim);font-size:23px;line-height:1.25;margin-top:17px}
+#kn .k-callout{color:var(--accent);font-size:26px;font-weight:700;line-height:1.24}
+#kn .k-band{background:var(--accent);color:var(--paper);padding:18px 24px;font-size:25px;font-weight:700;line-height:1.25}
+#kn .k-rule{border-top:1px solid var(--line);padding-top:16px}
+#kn .k-tops{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:29px}
+#kn .k-tops .k-small{max-width:440px}
+#kn .k-rows{margin-top:33px;border-top:1px solid var(--line)}
+#kn .k-row{display:grid;grid-template-columns:77px 1.12fr 1fr;gap:22px;align-items:center;min-height:94px;border-bottom:1px solid var(--line)}
+#kn .k-row h3{font:400 37px/1.1 Georgia,serif;letter-spacing:-.04em} 
+#kn .k-row p{font-size:22px;color:var(--dim);line-height:1.32}
+#kn .k-row-id{color:var(--accent);font:700 18px/1 Arial;letter-spacing:.12em}
+#kn .k-equation{display:grid;grid-template-columns:1fr 75px 1fr 75px 1fr;align-items:center;gap:15px;border-block:1px solid var(--line);padding:27px 0 28px}
+#kn .k-op{font:400 46px/1 Georgia,serif;color:var(--dim);text-align:center}
+#kn .k-eqterm .k-value{font-size:110px}
+#kn .k-eqterm:last-child .k-value{color:var(--accent)}
+#kn .k-rankline{margin:24px 0;display:flex;align-items:end;gap:25px}
+#kn .k-rankline strong{font:400 118px/.8 Georgia,serif;letter-spacing:-.09em;color:var(--accent)}
+#kn .k-rankline span{font-size:25px;font-weight:700;color:var(--ink)}
+#kn .k-table{width:100%;border-collapse:collapse;font-size:27px;margin-top:25px}
+#kn .k-table th{text-align:left;font-weight:700;font-size:17px;letter-spacing:.08em;color:var(--dim);padding:0 13px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+#kn .k-table td{border-bottom:1px solid var(--line);padding:20px 13px;vertical-align:middle}
+#kn .k-table td:first-child{width:48%}
+#kn .k-table td strong{font:400 34px/1 Georgia,serif;letter-spacing:-.03em}
+#kn .k-table td small{font-size:18px;display:block;line-height:1.2;color:var(--dim);margin-top:6px}
+#kn .k-table td.em{color:var(--accent);font-weight:700}
+#kn .k-toggle{display:flex;border-block:1px solid var(--line);padding:9px 0;gap:14px;margin-top:24px}
+#kn .k-toggle button,#kn .k-link{background:none;border:1px solid var(--line);border-radius:0;color:var(--ink);font-size:19px;font-weight:700;min-height:43px;padding:8px 16px;cursor:pointer}
+#kn .k-toggle button[aria-pressed=true],#kn .k-link:focus-visible{background:var(--ink);color:var(--paper)}
+#kn .k-link:hover,.k-toggle button:hover{border-color:var(--accent)}
+#kn .k-reveal{animation:kn-rise .54s cubic-bezier(.20,.75,.23,1) both;animation-delay:var(--lag,0ms)}
+#kn .k-draw{animation:kn-draw 1.18s cubic-bezier(.40,0,.16,1) both;animation-delay:var(--lag,0ms);stroke-dasharray:100;stroke-dashoffset:0}
+#kn .k-wash{animation:kn-wash .58s ease-out both;animation-delay:var(--lag,0ms)}
+@keyframes kn-rise{from{opacity:0;transform:translateY(19px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kn-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes kn-wash{from{opacity:0}to{opacity:1}}
+#knControls{display:flex;justify-content:center;gap:8px;align-items:center;background:#181913;color:#f8f4e6;padding:0 12px;min-width:0}
+#knControls .kn-title{font-size:11px;letter-spacing:.15em;color:#d7d3c6;margin-right:auto;font-weight:700}
+#knControls button{color:#f8f4e6;font-size:13px;padding:5px 12px;min-height:33px;border:1px solid #626052;background:#202119;border-radius:0;cursor:pointer;font-family:Arial,sans-serif}
+#knControls button:disabled{opacity:.40;cursor:default}
+#knControls output{font:700 12px/1 Arial,sans-serif;min-width:48px;text-align:center;color:#f8f4e6;font-variant-numeric:tabular-nums}
+#kn button:focus-visible,#knReturn:focus-visible{outline:3px solid #9d7120;outline-offset:3px}
+#knNotes{background:#f8f5eb;color:#191913;padding:27px;max-width:min(630px,93vw);border:0;border-radius:0;box-shadow:0 8px 50px #0006;line-height:1.45}
+#knNotes::backdrop{background:#0009}
+#knNotes h2{margin-bottom:12px}#knNotes p{margin-bottom:11px}
+#knNotes button{color:#fef9eb;background:#262719;border:0;border-radius:0;padding:9px 14px}
+#knReturn{position:fixed;right:23px;bottom:77px;z-index:3000;color:#171a13;background:#f2cf55;border:0;border-radius:0;padding:11px 17px;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 2px 15px #0006}
+body.kn-on #knReturn{display:none}
+@media(max-width:600px){#knControls .kn-title{display:none}#knControls{gap:4px;justify-content:center}#knControls button{padding:4px 6px;font-size:11px}#knControls output{min-width:31px}#knReturn{right:10px;bottom:68px}}
+@media(prefers-reduced-motion:reduce){#kn .k-reveal,#kn .k-draw,#kn .k-wash{animation:none!important;stroke-dashoffset:0;opacity:1;transform:none}}
+@media print{body.kn-on #kn{position:static;overflow:visible;display:block;background:white} body.kn-on #knFit{height:225mm} body.kn-on #knControls,body.kn-on #knReturn{display:none}body.kn-on #knStage{--zoom:.55!important;top:46%;display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#knTitle:focus{outline:none}
+#kn .k-kicker+h1{margin-top:10px}
+#kn .k-hero .k-kicker+h1,#kn .k-tops .k-kicker+h1{margin-top:0}
+#kn .k-hero .k-mapname{font-size:22px;color:var(--dim)}
+#kn .k-mapkey{padding:5px 8px;background:var(--paper);border:1px solid var(--line);font-size:14px}
+#kn .k-rankline{height:107px}
+#kn .k-rankline[hidden]{display:none}
+#kn .k-proofend{display:flex;align-items:center;gap:18px;min-height:107px;margin-top:42px}
+#kn .k-proofend .k-link{min-height:52px;font-size:24px;padding:13px 20px}
+#kn .k-proofend .k-link[hidden]{display:none}
+body:not(.kn-on){--bg:#181d17;--panel:#21271d;--panel2:#292f24;--mint:#f2cf55;--mint-bg:#3a3823;--line:#52584a;--line2:#3b4135;--soft:#e0dccd;--dim:#bfbdad;font-family:Arial,Helvetica,sans-serif}
+body:not(.kn-on) .shell #scene>h1, body:not(.kn-on) .shell h1{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+body:not(.kn-on) .dock{background:#181d17}
+body:not(.kn-on) .panel,body:not(.kn-on) .card,body:not(.kn-on) .utility,body:not(.kn-on) .navbtn,body:not(.kn-on) .chip{border-radius:0}
+#knProofResult:focus{outline:none}
+</style></head>
+<body class="kn-on"><section id="kn" aria-label="Norman street priorities presentation">
+ <div id="knFit">
+  <main id="knStage" aria-live="off">
+   <header class="kn-cap"><span>GROUP 06 <b>/</b> NORMAN, OKLAHOMA</span><span id="knChapter"></span></header>
+   <section id="knContent" aria-labelledby="knTitle"></section>
+   <div class="kn-foot"><span id="knSource"></span><span id="knFolio"></span></div>
+  </main>
+ </div>
+ <nav id="knControls" aria-label="Slide controls"><div class="kn-title">NORMAN STREET PRIORITIES</div><button type="button" id="knPrev" aria-label="Previous slide">←</button><output id="knCount"></output><button type="button" id="knNext" aria-label="Next slide">→</button><button type="button" id="knOpenEvidence">Ward lists</button><button type="button" id="knOpenNotes">Notes</button><button type="button" id="knTimer" title="Start or pause the rehearsal timer">Start timer</button><button type="button" id="knFull" aria-label="Toggle fullscreen">⛶</button></nav>
+ <dialog id="knNotes" aria-label="Slide notes"></dialog>
+</section>
+<button id="knReturn" type="button">← Back to the presentation</button>
+<a class="skip" href="#content">Skip to chapter</a>
 <header class="mast"><a class="brand" href="#s=brief" aria-label="Norman Street Review, first chapter"><svg aria-hidden="true" viewBox="0 0 40 40" height="36" width="36"><g stroke="currentColor" stroke-width="2.45" fill="none"><path d="m3 26 11-11h11L37 3M3 33l11-11h11L37 10M3 19 14 8h11l6-6"/></g></svg><span><strong>NORMAN</strong><small>STREET REVIEW</small></span></a><div class="mast-meta"><span class="pin"></span>Norman, Oklahoma <i></i> Traffic screening</div><div class="mast-actions"><button class="ghost" data-action="help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><span data-icon="keys"></span></button><button class="utility" data-action="present" id="present-toggle"><span data-icon="screen"></span><span>Present</span></button></div></header>
 <div class="shell"><nav class="rail" aria-label="Briefing chapters"><div class="rail-title">FIELD BRIEFING</div><div id="chapter-nav"></div><div class="rail-bottom"><span class="micro">FIELD NOTES</span><a href="#s=audit" id="railquality">Source &amp; quality</a><span class="rail-stamp">Norman, OK<br>Decision support series</span></div></nav><main id="content" tabindex="-1"><div id="scene"></div></main></div>
 <footer class="dock"><div class="dock-left"><span class="progress-track" aria-hidden="true"><i id="progress"></i></span><span id="position"></span></div><div class="dock-actions"><button class="utility" data-action="prev" aria-label="Previous chapter"><span data-icon="prev"></span></button><button class="next" data-action="next" id="next"><span class="next-text">Next</span><span data-icon="next"></span></button></div></footer>
@@ -206,4 +320,115 @@ document.addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey||e
 $('#modal').addEventListener('click',ev=>{if(ev.target===$('#modal')){const b=ev.target.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)closeModal();}});
 window.addEventListener('beforeprint',printLists);window.addEventListener('hashchange',()=>{urlState();clearSearch();render();window.scrollTo(0,0);});all('span[data-icon]').forEach(s=>s.innerHTML=ico(s.dataset.icon));urlState();render();
 
+</script><script>(()=>{
+'use strict';
+const node=(q)=>document.querySelector(q);
+const data=JSON.parse(node('#dataset').textContent);
+const {rows,geometry,boundaries}=data;
+const html=(x)=>String(x??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const integer=(n)=>Number(n).toLocaleString('en-US');
+const row=(w,id)=>rows.find(r=>r.w===w&&r.id===id);
+const rob=row(2,'52500-176'), berry=row(2,'52500-185'), main=row(2,'52500-158'), lind=rows.find(r=>r.w===3&&r.rank==null);
+const easy=rows.find(r=>r.w===4&&r.rank===1);
+if(!rob||!berry||!main||!lind||!easy) throw new Error('Verified presentation rows missing');
+const source='NOV. 30 BASELINE / COLLISION WINDOW 2016–2025 / CANDIDATE RESULTS';
+const gis='CITY OF NORMAN GIS / TEAM-DERIVED SEGMENTS / GENERAL REFERENCE';
+const point=(kinds)=>kinds.flat(1);
+const allPoints=[...Object.values(boundaries).flat(2),...Object.values(geometry).flat(2)];
+function map({w=0,ids=[],em=[],W=650,H=690,zoom=null,mode='base',labels=false,delays=[]}={}){
+ const m=zoom?point(zoom.map(id=>geometry[id]).flat()):w?point(boundaries[w]):allPoints;
+ const mx=m.map(p=>p[0]),my=m.map(p=>p[1]),Y=(Math.min(...my)+Math.max(...my))/2;
+ const lonRatio=Math.cos(Y*Math.PI/180),xmid=(Math.min(...mx)+Math.max(...mx))/2;
+ const pad=zoom?85:27,s=Math.min((W-2*pad)/((Math.max(...mx)-Math.min(...mx))*lonRatio),(H-2*pad)/(Math.max(...my)-Math.min(...my)));
+ const xy=([x,y])=>[W/2+(x-xmid)*s*lonRatio,H/2-(y-Y)*s];
+ const path=(lines)=>lines.map(line=>'M'+line.map(p=>xy(p).map(v=>v.toFixed(2)).join(' ')).join('L')).join('');
+ const wardSvg=Object.entries(boundaries).sort((a,b)=>Number(a[0]===String(w)||em.includes(+a[0]))-Number(b[0]===String(w)||em.includes(+b[0]))).map(([k,polys])=>{
+   const active=+k===w||em.includes(+k), coords=point(polys), avg=coords.reduce(([x,y],[a,b])=>[x+a/coords.length,y+b/coords.length],[0,0]),[x,y]=xy(avg);
+   return '<path d="'+path(polys.map(r=>[...r,r[0]]))+'" fill="'+(active?'var(--accent)':'var(--ink)')+'" fill-opacity="'+(active?'.13':'.033')+'" stroke="var(--ink)" stroke-opacity="'+(active?'.73':'.36')+'" stroke-width="'+(active?'1.55':'1.05')+'"/>'+(labels?'<text x="'+x+'" y="'+y+'" fill="var(--ink)" opacity="'+(active?'.92':'.45')+'" font-size="'+(w?22:15)+'" letter-spacing="1.2" text-anchor="middle" font-weight="700">W'+k+'</text>':'');
+ }).join('');
+ const roadSvg=Object.entries(geometry).map(([id,line])=>'<path d="'+path(line)+'" fill="none" stroke="var(--ink)" stroke-opacity="'+(w&&rows.some(r=>r.w===w&&r.id===id)?'.56':'.26')+'" stroke-width="'+(w?'1.8':'1.25')+'" stroke-linecap="round"/>').join('');
+ const activeSvg=ids.map((id,i)=>{const line=geometry[id],k=xy(line[0][0]),l=xy(line.at(-1).at(-1));const color=i===0?'var(--accent)':mode==='close'?'#efe8ca':'var(--dim)';return '<path class="k-draw" pathLength="100" style="--lag:'+(delays[i]??i*190)+'ms" d="'+path(line)+'" stroke="'+color+'" stroke-width="'+(zoom?7:4.5)+'" fill="none" stroke-linecap="round"/>'+[k,l].map(p=>'<circle class="k-wash" style="--lag:'+(760+i*190)+'ms" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(zoom?8:4)+'" fill="'+color+'" stroke="var(--paper)" stroke-width="2"/>').join('')}).join('');
+ const grid=Array.from({length:11},(_,i)=>'<path d="M'+(W*i/10)+' 0v'+H+' M0 '+(H*i/10)+'h'+W+'" stroke="var(--ink)" opacity=".07" stroke-width="1"/>').join('');
+ return '<svg class="k-map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(w?'Norman Ward '+w:'Norman Oklahoma, ward boundaries')+(ids.length?' with selected real roadway segments':'')+'"><defs><clipPath id="knMapClip"><rect width="'+W+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#knMapClip)">'+grid+wardSvg+roadSvg+activeSvg+'</g><path d="M1 1H'+(W-1)+'V'+(H-1)+'H1Z" fill="none" stroke="var(--line)" stroke-width="1.3"/><g transform="translate('+(W-37)+',31)" fill="var(--dim)"><text x="0" y="0" font-size="15" text-anchor="middle" font-weight="700">N</text><path d="M0 7l-5 14 5-3 5 3z"/></g></svg>';
+}
+const H=(words,cl='k-head')=>'<h1 class="'+cl+'" id="knTitle">'+words+'</h1>';
+const K=(v)=>'<p class="k-kicker">'+v+'</p>';
+const D=(v)=>'<p class="k-deck">'+v+'</p>';
+const Sml=(v)=>'<p class="k-small">'+v+'</p>';
+const tag=(v)=>'<p class="k-mono">'+v+'</p>';
+const rvl=(i)=>'class="k-reveal" style="--lag:'+i+'ms"';
+const metric=(n,k)=>'<div class="k-metric"><div class="k-value">'+n+'</div><div class="k-label">'+k+'</div></div>';
+const figure=(o,k)=>'<div class="k-mapwrap">'+map(o)+(k?'<div class="k-mapkey">'+k+'</div>':'')+'</div>';
+const methods=[
+ ['01','Define a stretch of road','Use a start and end point. Assign the segment to the wards it touches under the reviewed rule.'],
+ ['02','Measure volume against capacity','Use the highest qualifying daily count and the ACOG daily service volume for its lane and road class.'],
+ ['03','Credit eligible collisions','Match police records to eligible roadway segments. Keep unresolved attribution separate.'],
+ ['04','Rank within each ward','Rank volume/capacity and collisions separately. Add the two positions. The lowest sum leads.']
+];
+const slideRows=(v)=>v.map(([id,t,d],i)=>'<div class="k-row" '+rvl(80+i*82)+'><span class="k-row-id">'+id+'</span><h3>'+t+'</h3><p>'+d+'</p></div>').join('');
+const specsNow={vc:['Volume / capacity','vc','rv'],collision:['Collision count','cr','rc'],combined:['Combined','sum','rank']};
+let lens='combined', proof=false;
+const conciseRoad=(r)=>html(r.n), termini=(r)=>html(r.a)+' to '+html(r.b);
+const list=()=>{
+ const [label,metric,rank]=specsNow[lens], allW=rows.filter(r=>r.w===2&&r[rank]!=null).sort((a,b)=>a[rank]-b[rank]||a.id.localeCompare(b.id));
+ return '<div class="k-tops"><div>'+K('LIVE LIST / WARD 2')+H('Three lists. Three answers.','k-smallhead')+'</div>'+Sml('We retain the actual rank, segment and evidence behind each line.')+'</div><div class="k-toggle" aria-label="Ranking measure">'+Object.entries(specsNow).map(([id,[n]])=>'<button type="button" data-kn-lens="'+id+'" aria-pressed="'+(id===lens)+'">'+n+'</button>').join('')+'</div><div id="knListResults" aria-live="polite"><table class="k-table"><thead><tr><th>SEGMENT</th><th>VOLUME / CAP.</th><th>COLLISION CREDITS</th><th>RANK SUM</th><th>'+html(label.toUpperCase())+' RANK</th></tr></thead><tbody>'+allW.slice(0,3).map((r,i)=>'<tr '+rvl(i*52)+'><td><strong>'+conciseRoad(r)+'</strong><small>'+termini(r)+'</small></td><td>'+r.vc.toFixed(3)+'</td><td>'+integer(r.cr)+'</td><td>'+r.sum+'</td><td class="em">#'+r[rank]+'</td></tr>').join('')+'</tbody></table></div><div style="margin-top:21px;display:flex;align-items:center;justify-content:space-between">'+Sml(allW.length+' eligible Ward 2 entries in this list.')+'<button type="button" class="k-link" data-kn-evidence="true">Open all 24 ward lists →</button></div>';
+};
+const scenes=[
+ {dark:true,cap:'01 / OPENING',time:'0:00–0:55',source:gis,n:'Speaker 1: “If Norman staff can inspect one stretch of road next week, where should they start?” Pause. Explain the Bond screening use and promise a reproducible answer.',render:()=>'<div class="k-split"><div class="k-hero" '+rvl(35)+'>'+K('CITY OF NORMAN / TRAFFIC CASE')+H('Which streets<br>should Norman<br>inspect first?')+D('A ward-by-ward screen for the next transportation Bond review.')+'</div>'+figure({ids:[rob.id,easy.id],mode:'close',labels:true,delays:[350,640]},'WARD BOUNDARIES + TWO COMBINED LIST LEADERS')+'</div>'},
+ {cap:'02 / THE DECISION',time:'0:55–2:00',n:'Speaker 1: Open with the three different Ward 2 first places. Use the endpoint names; two are different sections of the same street. These are different questions, not three estimates of one result.',render:()=>K('WARD 2 / SAME WARD, DIFFERENT MEASURES')+H('Three different first places.')+'<div class="k-rows">'+slideRows([['01','Traffic pressure','W Robinson St, Berry to Newton Drive'],['02','Recorded collisions','W Main St, 26th Dr W to 24th Ave W'],['03','Combined rank','W Robinson St, 24th Ave W to Woods Ave']])+'</div><div class="k-callout" style="margin-top:34px">Eight wards. Three lists each. Twenty-four ranked lists.</div>'},
+ {cap:'03 / THE METHOD',time:'2:00–3:40',n:'Speaker 1: Explain one row = one segment in one ward. Daily volume divided by estimated daily capacity, maximum eligible observation, then collision count. Competition ties = 1,1,3. Hand off at 3:40.',render:()=>K('THE RANKING PIPELINE')+H('How a segment earns its place.','k-smallhead')+'<div class="k-rows">'+slideRows(methods)+'</div><div style="margin-top:23px">'+Sml('Source years vary. The ratio is a daily screen, not a peak-hour delay estimate.')+'</div>'},
+ {dark:true,cap:'04 / WARD 2',time:'3:40–4:55',source:gis,n:'Speaker 2: Read the endpoints first. Explain one physical segment can be eligible in more than one ward. Name the larger geography only if asked.',render:()=>'<div class="k-split"><div class="k-hero">'+K('WARD 2 / SEGMENT '+rob.id)+H('One stretch<br>of Robinson.','k-smallhead')+D('24th Avenue West to Woods Avenue.')+'<div class="k-rule" style="margin-top:45px">'+tag('163 physical segments / 213 ward memberships')+'</div></div>'+figure({w:2,ids:[rob.id],W:650,H:690,labels:true},'WARD 2 SHADED / ROBINSON SEGMENT IN YELLOW')+'</div>'},
+ {cap:'05 / THE INPUTS',time:'4:55–6:20',n:'Speaker 2: Say the numerator and denominator with vehicles per day. 229 is attributed collision credits in Ward 2. Do not call the count a rate or the ratio congestion hours.',render:()=>K('W ROBINSON ST / 24TH AVE W TO WOODS AVE')+H('Start with the actual inputs.')+'<div class="k-metrics" style="margin-top:65px">'+metric(integer(rob.vol),'Selected vehicles per day')+metric(integer(rob.cap),'Estimated daily capacity')+metric(integer(rob.cr),'Ward 2 collision credits')+'</div><div class="k-band k-reveal" style="--lag:460ms;margin-top:61px">27,525 ÷ 34,200 = 0.805 volume / capacity</div>'},
+ {dark:true,cap:'06 / THE PROOF',time:'6:20–7:30',n:'Speaker 2: #2 plus #3 gives score 5. The score is then ranked separately: #1 of 22 eligible entries. Five is not the position. Advance once to reveal the result after you say ‘five.’ Pause before the handoff.',render:()=>K('WARD 2 / W ROBINSON ST, 24TH AVE W TO WOODS AVE')+H('How Robinson comes first.')+'<div class="k-equation" style="margin-top:51px">'+[['#'+rob.rv,'Volume / capacity place'],['#'+rob.rc,'Collision count place'],[rob.sum,'Rank sum']].map(([n,l],i)=>(i?'<div class="k-op">'+(i===1?'+':'=')+'</div>':'')+'<div class="k-eqterm" '+rvl(90+i*205)+'><div class="k-value">'+n+'</div><div class="k-label">'+l+'</div></div>').join('')+'</div><div class="k-proofend"><button type="button" '+(proof?'hidden ':'')+'class="k-link" id="knProof">Reveal the combined rank</button><div '+(!proof?'hidden ':'')+'class="k-rankline" id="knProofResult" aria-live="polite"><strong>#'+rob.rank+'</strong><span>combined in Ward 2<br>out of '+rows.filter(r=>r.w===2&&r.rank!=null).length+' eligible entries</span></div></div>'},
+ {cap:'07 / DEMONSTRATION',time:'7:30–9:45',n:'Speaker 3: Start Combined. Click Volume / capacity, then Collision count, then return to Combined. Name the first line and its endpoints on each click. Only open the 24-list appendix if time or a judge asks.',render:list},
+ {cap:'08 / THE QUALITY CHECK',time:'9:45–11:40',n:'Speaker 4: Distinguish total police rows from unique crashes receiving at least one credit and explain a shared intersection. Demonstrate the withheld record; never substitute zero. 2016–2025 is the implemented baseline, pending case confirmation.',render:()=>'<div class="k-split"><div>'+K('COLLISION AUDIT')+H('The blank<br>is intentional.','k-head')+'<div class="k-rule" style="margin-top:43px">'+tag('WARD 3 / '+html(lind.n))+'<p class="k-small" style="margin-top:9px">'+termini(lind)+'</p></div><div class="k-callout" style="margin-top:29px">Traffic rank #'+lind.rv+'.<br>Collision and combined ranks withheld.</div></div><div style="align-self:center"><div class="k-rule">'+tag('POLICE INPUT ROWS ACCOUNTED FOR')+'<div class="k-value" style="margin:16px 0 29px">'+integer(data.meta.observed)+'</div></div><div class="k-rule">'+tag('UNIQUE CRASHES CREDITED TO ONE OR MORE SEGMENTS')+'<div class="k-value" style="margin:16px 0 24px">'+integer(data.meta.attributed)+'</div></div>'+Sml('A shared intersection can credit multiple segments. A missing attribution stays blank.')+'</div></div>'},
+ {dark:true,cap:'09 / THE RECOMMENDATION',time:'11:40–13:25',source:gis,n:'Speaker 4: Combined leaders in Wards 2 and 8 share Robinson; Wards 4 and 6 share 12th NE. Put both stretches on the first field review. Inspections check limits, lane assumptions, movements and collision evidence. No citywide rank or project recommendation.',render:()=>'<div class="k-split"><div class="k-hero">'+K('FIRST FIELD REVIEW / TWO SHARED CORRIDORS')+H('Put two roads<br>on the first<br>site visit.','k-smallhead')+'<div class="k-rule" style="margin-top:34px"><p class="k-small"><b style="color:var(--accent)">W2 + W8</b> &nbsp; W Robinson St<br>24th Ave W to Woods Ave</p></div><div class="k-rule" style="margin-top:20px"><p class="k-small"><b style="color:var(--ink)">W4 + W6</b> &nbsp; 12th Ave NE<br>'+termini(easy)+'</p></div></div>'+figure({em:[2,8,4,6],ids:[rob.id,easy.id],mode:'close',labels:true,delays:[240,720]},'SHADED WARDS SHARE COMBINED-LIST LEADERS')+'</div>'},
+ {cap:'10 / THE HANDOFF',time:'13:25–14:00',n:'Speaker 4: Close by 14:00. “The city gets a place to start, a way to see why, and a method it can rerun when the evidence changes.” Leave the last minute as delivery margin or first question, per competition rules.',render:()=>K('FOR THE NEXT BOND REVIEW')+H('Inspect first.<br>Decide with field evidence.')+'<div class="k-rows">'+slideRows([['01','Verify the leaders in the field','Confirm endpoints, lane geometry and the attributed collision evidence.'],['02','Confirm rules and publish one set','Agree the collision window and ties, then rerun all 24 lists together.']])+'</div><div class="k-callout" style="margin-top:30px">24 ranked lists and a documented method, ready for review.</div>'}
+];
+let i=0,start=0,total=0;
+const slideHash=()=>{const m=location.hash.match(/^#(?:show|slide)=(\d+)$/);return m?Math.max(0,Math.min(scenes.length-1,+m[1]-1)):null};
+
+function fit(){const f=node('#knFit');node('#knStage').style.setProperty('--zoom',Math.min(f.clientWidth/1600,f.clientHeight/900));}
+function render(focus=false){
+ const s=scenes[i],stage=node('#knStage');stage.classList.toggle('kn-dark',!!s.dark);node('#knChapter').textContent=s.cap;node('#knSource').textContent=s.source||source;node('#knFolio').textContent='NORMAN STREET PRIORITIES / '+String(i+1).padStart(2,'0');node('#knContent').innerHTML=s.render();node('#knCount').textContent=String(i+1).padStart(2,'0')+' / '+scenes.length;node('#knPrev').disabled=i===0;node('#knNext').disabled=i===scenes.length-1;document.title='Norman Street Priorities | '+s.cap.split(' / ')[1];fit();if(focus){node('#knTitle').tabIndex=-1;node('#knTitle').focus({preventScroll:true});}
+}
+function turn(x,focus=true){const n=Math.max(0,Math.min(scenes.length-1,x));if(n===i)return;i=n;if(i===5)proof=false;history.replaceState(null,'','#show='+(i+1));render(focus);}
+function revealProof(){
+ proof=true;
+ const btn=node('#knProof'),result=node('#knProofResult');btn.hidden=true;result.hidden=false;
+ result.classList.add('k-reveal');result.tabIndex=-1;result.focus({preventScroll:true});
+}
+function show(){document.body.classList.add('kn-on');history.replaceState(null,'','#show='+(i+1));render();node('#knControls').querySelector('button:not(:disabled)')?.focus();}
+function evidence(){
+ const prior=node('#knNotes');if(prior.open)prior.close();document.body.classList.remove('kn-on');
+ const kind=lens==='collision'?'cr':lens;
+ if(typeof go==='function'&&typeof S!=='undefined'){S.w=2;S.k=kind;go(4);}else location.hash='#s=lists&w=2&k='+kind;
+ node('#knReturn').focus({preventScroll:true});
+}
+function notes(){
+ const d=node('#knNotes'),s=scenes[i];d.innerHTML='<h2>Slide '+(i+1)+': '+html(s.time)+'</h2><p>'+html(s.n)+'</p><p style="font-size:14px;color:#514d44">← → or clicker to navigate. L opens ward evidence, N opens notes, F toggles fullscreen. The timer never advances slides.</p><button type="button" id="knCloseNotes">Close notes</button>';d.showModal();node('#knCloseNotes').onclick=()=>d.close();
+}
+node('#knPrev').onclick=()=>turn(i-1);node('#knNext').onclick=()=>{if(i===5&&!proof)revealProof();else turn(i+1);};node('#knOpenEvidence').onclick=evidence;node('#knOpenNotes').onclick=notes;node('#knReturn').onclick=show;
+function fullscreen(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{});}
+node('#knFull').onclick=fullscreen;
+const update=()=>{if(!start&&total===0)return;const t=Math.floor((total+(start?Date.now()-start:0))/1000);node('#knTimer').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+(start?'':' paused');};setInterval(update,500);
+node('#knTimer').onclick=()=>{if(start){total+=Date.now()-start;start=0;}else start=Date.now();update();};
+node('#knContent').addEventListener('click',e=>{const b=e.target.closest('[data-kn-lens],[data-kn-evidence],#knProof');if(!b)return;if(b.id==='knProof'){revealProof();return;}if(b.dataset.knEvidence){evidence();return;}lens=b.dataset.knLens;node('#knContent').innerHTML=list();node('[data-kn-lens="'+lens+'"]').focus();});
+document.addEventListener('keydown',e=>{
+ if(!document.body.classList.contains('kn-on'))return;
+ if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Tab')return;
+ const d=node('#knNotes');if(d.open)return;
+ const k=e.key.toLowerCase();
+ if(!['arrowright','arrowleft','pagedown','pageup',' ','home','end','l','n','f','escape',...Array.from({length:10},(_,j)=>String(j))].includes(k))return;
+ if(k===' '&&e.target.closest('button'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(k==='arrowright'||k==='pagedown'||k===' '){if(i===5&&!proof)revealProof();else turn(i+1);}
+ if(k==='arrowleft'||k==='pageup')turn(i-1);
+ if(k==='home')turn(0);if(k==='end')turn(scenes.length-1);
+ if(k==='l')evidence();if(k==='n')notes();if(k==='f')fullscreen();
+ if(/^\d$/.test(k))turn(k==='0'?9:+k-1);
+},true);
+window.addEventListener('resize',fit);window.addEventListener('hashchange',()=>{const n=slideHash();if(n!==null){i=n;proof=false;document.body.classList.add('kn-on');render();}else if(location.hash.startsWith('#s='))document.body.classList.remove('kn-on');});
+const n=slideHash();if(n!==null)i=n;else if(location.hash.startsWith('#s='))document.body.classList.remove('kn-on');render();
+})();
 </script></body></html>
