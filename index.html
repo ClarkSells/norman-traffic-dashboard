@@ -8,6 +8,18 @@
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet">
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .view-switch { display:flex; gap:4px; }
+    .view-switch [aria-pressed="true"] { background:#172c44; color:white; }
+    #deck-view { flex:1; min-height:0; width:100%; border:0; }
+    body[data-view="presentation"] > :is(.layout,.ward-bar,.progress),
+    body[data-view="presentation"] .map-tools { display:none; }
+    body[data-view="map"] #layout { grid-template-columns:1fr; }
+    body[data-view="map"] #panel-toggle, body[data-view="map"] #panel { display:none; }
+    body[data-view="map"] #map { grid-column:1; grid-row:1; }
+    body[data-view="map"] .status-line { left:12px; }
+    @media(max-width:850px) { .topbar { flex-wrap:wrap; } .topbar-right { flex-wrap:wrap; margin-left:0; } }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -16,9 +28,14 @@
       <div class="subtitle">Pick a ward, then select a road to inspect its ranking.</div>
     </div>
     <div class="topbar-right">
-      <button id="present-toggle" class="btn" type="button" aria-pressed="false" title="Scripted walkthrough: arrow keys step, Esc exits">Present</button>
-      <button id="panel-toggle" class="btn panel-toggle" type="button" aria-expanded="true" aria-controls="panel">Hide list</button>
-      <button id="basemap-toggle" class="btn" type="button" aria-pressed="false">Satellite</button>
+      <nav class="view-switch" aria-label="Site views">
+        <button class="btn" type="button" data-view="dashboard" aria-pressed="true">Dashboard</button>
+        <button class="btn" type="button" data-view="map" aria-pressed="false">Map</button>
+        <button class="btn" type="button" data-view="presentation" aria-pressed="false">Presentation</button>
+      </nav>
+      <button id="present-toggle" class="btn map-tools" type="button" aria-pressed="false">Map tour</button>
+      <button id="panel-toggle" class="btn panel-toggle map-tools" type="button" aria-expanded="true" aria-controls="panel">Hide list</button>
+      <button id="basemap-toggle" class="btn map-tools" type="button" aria-pressed="false">Satellite</button>
     </div>
   </header>
   <nav class="ward-bar" aria-label="Ward selection"><div class="control"><span class="control-label" id="ward-label">Ward</span>
@@ -116,6 +133,26 @@
       </div>
     </div>
   </main>
+  <iframe id="deck-view" title="Group 6 presentation" allowfullscreen hidden></iframe>
+  <script>
+    const deckFrame = document.getElementById('deck-view');
+    const viewButtons = document.querySelectorAll('.view-switch button');
+    for (const button of viewButtons) {
+      button.addEventListener('click', () => {
+        const view = button.dataset.view;
+        document.body.dataset.view = view;
+        for (const item of viewButtons) item.setAttribute('aria-pressed', String(item === button));
+        deckFrame.hidden = view !== 'presentation';
+        if (!deckFrame.hidden) {
+          if (!deckFrame.hasAttribute('src')) deckFrame.src = 'case-presentation.html';
+          deckFrame.focus();
+        } else {
+          if (view === 'dashboard' && document.getElementById('layout').classList.contains('panel-collapsed')) document.getElementById('panel-toggle').click();
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }
+      });
+    }
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>
