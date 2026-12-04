@@ -18,7 +18,7 @@ import { bearingAcrossScreen, lineBounds } from "./geo.js";
 import { resetCameraOptions, segmentCameraOptions, wardCameraOptions } from "./motion.js";
 import { setProgress } from "./ui/loading.js";
 
-import { initTourPlayer } from "./ui/tour.js";
+import { initTourPlayer } from "./ui/tour.js?v=staff-tour-1";
 import { readHash, writeHash } from "./hash.js";
 import { initSheet } from "./ui/sheet.js";
 import { renderStatus } from "./ui/status.js";
