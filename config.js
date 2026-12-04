@@ -18,9 +18,9 @@ export const CENTER = [-97.43, 35.225];
 export const ZOOM = 11.6;
 
 // Validated palettes (dataviz validator, light surface). Sequential: one hue, light -> dark.
-export const RAMP = ["#f59e5c", "#ee7b2f", "#d45f14", "#a4480e", "#6d2f09"];
+export const RAMP = ["#808a9c", "#536898", "#304581", "#aa4148", "#901c28"];
 export const BLUE_RAMP = ["#86b6ef", "#5598e7", "#2a78d6", "#1c5cab", "#0d366b"];
-export const WARD_COLORS = { 1: "#2a78d6", 2: "#eb6834", 3: "#1baf7a", 4: "#eda100", 5: "#e87ba4", 6: "#008300", 7: "#4a3aa7", 8: "#e34948" };
+export const WARD_COLORS = { 1: "#31558c", 2: "#a42430", 3: "#247445", 4: "#a96916", 5: "#8745a2", 6: "#087789", 7: "#bc5426", 8: "#526071" };
 export const MUTED = "#898781";
 
 // Class breaks per metric (values below the first break get RAMP[0], and so on)
@@ -30,3 +30,5 @@ export const BREAKS = {
   collisions: [10, 25, 50, 100],
 };
 export const METRIC_LABEL = { combined: "Combined score", v_c: "Volume / capacity", collisions: "Collisions" };
+
+export const RANK_COLORS = { top: "#931c2b", next: "#273e81", other: "#818a9c", selected: "#f1b400" };

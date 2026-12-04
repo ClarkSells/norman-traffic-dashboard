@@ -353,3 +353,20 @@ td.score span { position: relative; }
   .stat { padding: 10px 12px; }
   .stat .value { font-size: 22px; }
 }
+
+:root { --font-text: "Segoe UI", Arial, sans-serif; --font-display: Georgia, serif; }
+.topbar .title, .popup h4 { text-transform: none; font-family: Georgia, serif; font-size: 20px; }
+#los-toggle [data-los="E"] { font-size: 11px; }
+#los-toggle [data-los="E"]:not(.active) { background: #e4e2de; color: #535969; }
+#los-toggle [data-los="E"].active { background: #424b5b; color: white; }
+#los-toggle [data-los="C"].active { background: #172651; color: white; }
+.rank-key { display: grid; gap: 4px; margin: 8px 0; }
+.rank-key i { display: inline-block; width: 22px; height: 4px; margin-right: 8px; vertical-align: middle; }
+.legend.collapsed .rank-key { display: none; }
+
+tr[data-rank-band="top"] td.rank { box-shadow: inset 3px 0 #931c2b; }
+tr[data-rank-band="next"] td.rank { box-shadow: inset 3px 0 #273e81; }
+.road-ranks { display: flex; gap: 6px; margin-top: 10px; }
+.road-ranks div { flex: 1; text-align: center; padding: 5px; border: 1px solid var(--hairline); }
+.road-ranks strong { display: block; font: bold 18px Georgia, serif; }
+.road-ranks div:last-child { background: #931c2b; color: white; }

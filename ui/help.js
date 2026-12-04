@@ -14,7 +14,7 @@ export function helpHtml(qa) {
       <dt>Volume to capacity ratio (v/c)</dt>
       <dd>The highest daily traffic count on the segment, in vehicles per day (VPD), divided by the vehicles per day the road is rated to carry. Values near or above 1.0 mean the road is at or over its rated capacity. Each volume is the highest single count year recorded at that location, not an average across years, which can overstate typical traffic where one year ran hot.</dd>
       <dt>Level of service (LOS)</dt>
-      <dd>A letter grade for how freely traffic moves. The default capacity uses LOS E from the ACOG lane capacity table (2025 plan). The LOS C option, from the 2020 plan, uses a lower capacity, so v/c values rise and more segments look crowded. All ${verified} lane counts were verified by a person against aerial imagery.</dd>
+      <dd>A letter grade for how freely traffic moves. The dashboard opens with LOS C capacities from the ACOG 2020 plan. Select Compare LOS E to use the higher 2025 plan capacities. All ${verified} lane counts were verified by a person against aerial imagery.</dd>
       <dt>Collisions</dt>
       <dd>Crashes from 2021 to 2025 that the pipeline assigned to the segment, within about 30 meters of its line. Use the year range to change the window. Grey dots are crashes that were not on a counted segment.</dd>
       <dt>Combined score</dt>

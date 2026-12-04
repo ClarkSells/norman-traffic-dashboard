@@ -1,6 +1,6 @@
 // Segment popup: name, ward chips, four numbers with units, crashes in the window, combined score, ranks, caveats.
 import { caveatsFor, FALLBACK_GEOMETRY_IDS } from "../caveats.js";
-import { deriveProps, getRaw, rankWithin } from "../data.js";
+import { deriveProps, getRaw, rankedRows, rankWithin } from "../data.js";
 import { getState } from "../state.js";
 import { METRIC_LABEL } from "../config.js";
 
@@ -34,6 +34,7 @@ export function popupHtml(p, ranks, state) {
       <div class="cell"><div class="v">${p.length_mi != null ? num(p.length_mi, 2) : "n/a"}<small>mi</small></div><div class="k">length${FALLBACK_GEOMETRY_IDS.includes(p.loc_id) ? ", approximate" : ""}</div></div>
     </div>
     <div class="score-row"><div><div class="k" style="font-size:10.5px;color:var(--ink-muted)">${METRIC_LABEL.combined}, crashes + v/c</div><div class="v">${num(p.combined_active)}</div></div><div class="ranks">${rankLine}</div></div>
+    ${ranks?.bands ? `<div class="road-ranks">${ranks.bands.map(([label, rank]) => `<div><strong>#${rank}</strong>${label}</div>`).join("")}</div>` : ""}
     ${caveats}${aerial}</div>`;
 }
 
@@ -45,7 +46,14 @@ export function popupFor(locId, state) {
   const coords = f.geometry.coordinates;
   const mid = coords[Math.floor(coords.length / 2)];
   const p = { ...f.properties, ...deriveProps(f.properties, st), geometry_lon: mid[0], geometry_lat: mid[1] };
-  return { html: popupHtml(p, rankWithin(st, locId), st), lngLat: mid, feature: f };
+  const ranks = rankWithin(st, locId);
+  if (st.ward != null && ranks?.ward === st.ward && ranks.wardRank != null) {
+    ranks.bands = [["v/c", "v_c"], ["Crashes", "collisions"], ["Combined", "combined"]].map(([label, metric]) => {
+      const row = rankedRows({ ...st, metric }).find(r => r.loc_id === locId);
+      return [label, row?.rank ?? "–"];
+    });
+  }
+  return { html: popupHtml(p, ranks, st), lngLat: mid, feature: f };
 }
 
 export function attachPopup(map, onSelect) {

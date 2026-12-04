@@ -8,9 +8,9 @@ export const GOOGLE_FONTS_URL = "https://fonts.googleapis.com/css2?family=IBM+Pl
 
 export const THEMES = {
   light: {
-    surface: "#fbfaf7", "surface-raised": "#ffffff", ink: "#16150f", "ink-muted": "#5f5c54",
-    hairline: "#e4e1d8", accent: RAMP[2], "accent-soft": "#fbe9dc", focus: "#1c5cab",
-    "row-hover": "#f4f0e8", "row-selected": "#fbe9dc", shadow: "0 8px 28px rgba(22,21,15,0.10)",
+    surface: "#f8f6ef", "surface-raised": "#fffdf7", ink: "#142047", "ink-muted": "#505971",
+    hairline: "#e4e1d8", accent: "#931c2b", "accent-soft": "#f4e4e4", focus: "#1c5cab",
+    "row-hover": "#f4f0e8", "row-selected": "#f4e4e4", shadow: "0 8px 28px rgba(22,21,15,0.10)",
     // map chrome drawn by the layers
     "map-casing": "#fbfaf7", "map-casing-opacity": 0.9, "selection-halo": "#16150f", "ward-line": "#7d7a72", "ward-label": "#4a4842", "ward-halo": "#fbfaf7",
   },

@@ -174,6 +174,7 @@ export function renderTable(state, onRowClick, hooks = {}) {
       rowsByLoc.set(r.loc_id, tr);
       added.push(tr);
     }
+    tr.dataset.rankBand = state.ward == null ? "" : r.rank <= 3 ? "top" : r.rank <= 10 ? "next" : "";
     const sig = JSON.stringify([r.rank, r.v_c_active, r.collisions_active, r.metric_value, summary.maxScore, state.metric]);
     if (tr.__sig !== sig) { tr.innerHTML = rowCells(r, state, summary.maxScore); tr.__sig = sig; }
     const selected = r.loc_id === state.selectedLocId;

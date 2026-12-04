@@ -2,7 +2,7 @@
 const state = {
   ward: null,            // null = all wards, else 1..8
   metric: "combined",    // "combined" | "v_c" | "collisions"
-  los: "E",              // "E" | "C"
+  los: "C",              // "E" | "C"
   yearMin: 2021,
   yearMax: 2025,
   includeCollectors: false,

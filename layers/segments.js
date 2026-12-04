@@ -1,4 +1,5 @@
-import { BREAKS, RAMP } from "../config.js";
+import { rankedRows } from "../data.js";
+import { BREAKS, RAMP, RANK_COLORS } from "../config.js";
 import { THEMES } from "../theme.js";
 import { DUR, tween } from "../motion.js";
 
@@ -56,7 +57,13 @@ export function lineOpacityExpression(state, k = 1) {
 export function casingOpacityExpression(state, casingOpacity) {
   return ["case", inWardExpression(state.ward), casingOpacity, 0.15];
 }
-export function lineColorForState(state) { return ["case", HOVER, colorExpression(state.metric, true), colorExpression(state.metric)]; }
+export function lineColorForState(state) {
+  const rank = ["number", ["feature-state", "wardRank"], 99999];
+  const color = state.ward == null
+    ? ["case", HOVER, colorExpression(state.metric, true), colorExpression(state.metric)]
+    : ["step", rank, RANK_COLORS.top, 4, RANK_COLORS.next, 11, RANK_COLORS.other];
+  return ["case", SELECTED, RANK_COLORS.selected, color];
+}
 
 let theme = THEMES.light;
 export function setSegmentsTheme(map, name) {
@@ -182,9 +189,10 @@ export function needsCrossfade(prev, next) {
 export function updateSegments(map, state, data) {
   if (!map.getSource("segments")) return;
   const prev = lastState;
+  const ranks = new Map(state.ward == null ? [] : rankedRows(state).map(row => [row.loc_id, row.rank]));
   for (const f of data.features) {
     const p = f.properties;
-    map.setFeatureState({ source: "segments", id: p.loc_id }, { combined: p.combined_active == null ? 0 : p.combined_active, v_c: p.v_c_active == null ? 0 : p.v_c_active, collisions: p.collisions_active == null ? 0 : p.collisions_active });
+    map.setFeatureState({ source: "segments", id: p.loc_id }, { wardRank: ranks.get(p.loc_id) ?? 99999, combined: p.combined_active == null ? 0 : p.combined_active, v_c: p.v_c_active == null ? 0 : p.v_c_active, collisions: p.collisions_active == null ? 0 : p.collisions_active });
   }
   const fade = needsCrossfade(lastState, state) && !state.reducedMotion;
   if (cancelFade) { cancelFade(); cancelFade = null; }
