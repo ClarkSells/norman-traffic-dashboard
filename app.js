@@ -17,7 +17,7 @@ import { applyTheme, themeFor } from "./theme.js";
 import { bearingAcrossScreen, lineBounds } from "./geo.js";
 import { resetCameraOptions, segmentCameraOptions, wardCameraOptions } from "./motion.js";
 import { setProgress } from "./ui/loading.js";
-import { buildTour } from "./tour.js";
+
 import { initTourPlayer } from "./ui/tour.js";
 import { readHash, writeHash } from "./hash.js";
 import { initSheet } from "./ui/sheet.js";
@@ -61,6 +61,7 @@ function addAllLayers() {
   applyMapTheme(themeFor(state.basemap));
   tuneBasemap(map, themeFor(state.basemap));
   addWardsLayer(map, raw.wards, { reducedMotion: state.reducedMotion });
+  map.addLayer({ id: "ward-pick", type: "fill", source: "wards", paint: { "fill-opacity": 0 } }, "wards-fill");
   addCollisionsLayer(map, raw.collisions, state);
   addSegmentsLayer(map, applyState(state), { reducedMotion: state.reducedMotion });
   addPointsLayer(map, raw.points);
@@ -115,6 +116,13 @@ function setBasemap(next) {
 
 // Applies one tour step: state through setState (so every layer renders through the normal path), then the camera.
 function applyTourStep(step) {
+  if (step.guide) {
+    queueMicrotask(() => {
+      tour.dispatch({ type: "exit" });
+      document.getElementById("annual-guide").showModal();
+    });
+    return;
+  }
   if (popup) popup.remove();
   setBasemap(step.basemap || "light");
   setState({ ...step.state });
@@ -168,6 +176,9 @@ function render(state, patch) {
   inspector.hidden = !road;
   inspector.innerHTML = road ? road.html : "";
   syncControls(state);
+  const wardLabel = document.getElementById("ward-current");
+  if (wardLabel) wardLabel.textContent = state.ward == null ? "· All" : "· " + state.ward;
+  document.getElementById("basemap-toggle").textContent = "Satellite layer";
   updateStatus();
   if (patch && "ward" in patch) flyToWard(state.ward);
   if (patch && "basemap" in patch) { applyTheme(themeFor(state.basemap)); applyMapTheme(themeFor(state.basemap)); }
@@ -191,7 +202,15 @@ async function main() {
   window.__dash = { map, getState, sheet, get tour() { return tour; } };
   initLegend(document.getElementById("legend"));
   // Present mode
-  const steps = buildTour(getRaw());
+  const defaults = { ...getState(), ward: null, selectedLocId: null, metric: "combined", los: "C" };
+  const wardState = { ...defaults, ward: 2 };
+  const firstRoad = rankedRows(wardState)[0];
+  const steps = [
+    { title: "Choose a council ward", caption: "Click inside a ward on the map, or use Wards in the upper left. Choose All to return to the citywide ranking.", state: defaults, camera: { center: CENTER, zoom: ZOOM } },
+    { title: "Read the ward priorities", caption: "Here is Ward 2. Select a road in the ranked list or on the map to inspect its traffic volume, capacity and crash count.", state: { ...wardState, selectedLocId: firstRoad?.loc_id }, camera: { ward: 2 }, showPanel: true },
+    { title: "Inspect a street from above", caption: "Satellite layer switches imagery on or off. Use it to check the road layout. Next, open the staff README to see how Norman can repeat the analysis for another year.", basemap: "satellite", state: wardState, camera: firstRoad ? { segment: firstRoad.loc_id, zoom: 15 } : { ward: 2 } },
+    { title: "Annual update", caption: "City staff README", guide: true }
+  ];
   tour = initTourPlayer({ steps, applyStep: applyTourStep,
     onExit: (saved) => { if (saved && saved.state) { setBasemap(saved.state.basemap); setState({ ...saved.state, basemap: getState().basemap }); map.easeTo({ ...saved.camera, duration: getState().reducedMotion ? 0 : 700 }); } writeHash(getState(), null); } });
   const snapshot = () => ({ state: getState(), camera: { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() } });
@@ -231,7 +250,17 @@ async function main() {
   map.on("mouseleave", "segments-line", () => { setHover(map, null); highlightRow(null); hideTooltip(tip); map.getCanvas().style.cursor = ""; });
   map.on("mouseenter", "count-points", (e) => { map.getCanvas().style.cursor = "pointer"; setPointHover(map, e.features[0].properties.loc_id); });
   map.on("mouseleave", "count-points", () => { map.getCanvas().style.cursor = ""; setPointHover(map, null); });
-  map.on("click", () => hideTooltip(tip));
+  map.on("click", (event) => {
+    hideTooltip(tip);
+    if (!map.getLayer("ward-pick") || tour.getState().active) return;
+    const hits = map.queryRenderedFeatures(event.point, { layers: ["segments-line", "count-points", "ward-pick"] });
+    if (hits.some(feature => feature.layer.id !== "ward-pick")) return;
+    const ward = Number(hits[0]?.properties.Ward_num);
+    if (ward && ward !== getState().ward) {
+      popup?.remove();
+      setState({ ward, selectedLocId: null });
+    }
+  });
   document.getElementById("basemap-toggle").addEventListener("click", () => setBasemap(getState().basemap === "light" ? "satellite" : "light"));
 }
 
