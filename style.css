@@ -370,3 +370,53 @@ tr[data-rank-band="next"] td.rank { box-shadow: inset 3px 0 #273e81; }
 .road-ranks div { flex: 1; text-align: center; padding: 5px; border: 1px solid var(--hairline); }
 .road-ranks strong { display: block; font: bold 18px Georgia, serif; }
 .road-ranks div:last-child { background: #931c2b; color: white; }
+
+.ward-bar { flex: none; padding: 8px clamp(12px, 2.6vw, 40px) 14px; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+.ward-bar .control { display: flex; align-items: center; gap: 16px; }
+.ward-bar .segmented { display: flex; flex-wrap: nowrap; gap: 5px; background: transparent; border: 0; overflow: visible; }
+.ward-bar .wards button { color: var(--ink); background: var(--surface-raised); border: 1px solid var(--ink-muted); border-radius: 0; min-width: clamp(36px,4.3vw,66px); font-weight: 600; }
+.ward-bar .wards button.active { background: var(--ink); color: var(--surface); }
+.topbar { border: 0; padding: 15px clamp(12px,2.6vw,40px) 8px; }
+.topbar .title { font: 400 clamp(25px,3vw,46px)/1.06 Georgia,serif; letter-spacing: -.035em; }
+.topbar .subtitle { margin-top: 4px; font-size: 14px; }
+.filter-drawer { border-block: 1px solid var(--hairline); }
+.filter-drawer summary { cursor: pointer; padding: 10px 20px; font-weight: 600; }
+.ward-road { padding: 0 20px 15px; }
+.ward-road .popup h4 { font: 400 28px/1.12 Georgia,serif; }
+.ward-road .popup .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ward-road .road-ranks { margin-top: 8px; }
+.status-line { display: none; }
+@media (min-width: 901px), (min-width: 768px) and (min-height: 501px) {
+  .layout:not(.presenting) { --panel-w: clamp(320px,32vw,470px); grid-template-columns: minmax(0,1fr) var(--panel-w); }
+  .layout:not(.presenting) #map { grid-column: 1; grid-row: 1; }
+  .layout:not(.presenting) .panel { grid-column: 2; grid-row: 1; overflow-y: auto; border: 0; border-left: 1px solid var(--hairline); }
+  .layout:not(.presenting) .panel > * { flex-shrink: 0; }
+  .layout:not(.presenting) .table-wrap { flex: 1 0 180px; }
+  .layout:not(.presenting) .legend { left: 18px; right: auto; bottom: 32px; border-color: var(--hairline); }
+  .layout:not(.presenting) .loading { left: 0; right: var(--panel-w); }
+  .layout.panel-collapsed:not(.presenting) { grid-template-columns: 1fr; }
+  .layout.panel-collapsed:not(.presenting) .panel { display: none; }
+  .briefing-title { font: 400 32px/1.12 Georgia,serif; }
+}
+@media (max-width:767px) {
+  .ward-bar { padding: 5px 8px 8px; }
+  .ward-bar .control-label { display:none; }
+  .ward-bar .wards { width:100%; gap:3px; }
+  .ward-bar .wards button { min-width:0; padding:5px 0; }
+  .panel.sheet .filter-drawer, .panel.sheet .ward-road { order:2; flex:none; touch-action:pan-y; }
+  .panel.sheet[data-snap="peek"] .filter-drawer, .panel.sheet[data-snap="peek"] .ward-road { display:none; }
+  .panel.sheet .filter-drawer .controls { visibility:visible; }
+  .topbar { padding:6px 8px; }
+  .topbar .title { font-size:19px; }
+}
+
+.overlay-option { display: flex; gap: 8px; align-items: center; }
+html[data-theme="light"] .topbar, html[data-theme="light"] .ward-bar {
+  background-color: #f3f0e8;
+  background-image: linear-gradient(to right,rgba(20,32,71,.055) 1px,transparent 1px);
+  background-size: 92px 100%;
+}
+.ward-road .popup .grid { display: block; }
+.ward-road .cell { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--hairline); padding: 3px 0; }
+.ward-road .cell .v { font: 650 14px var(--font-text); }
+.ward-road .cell .k, .ward-road .popup .span { font-size: 13px; }

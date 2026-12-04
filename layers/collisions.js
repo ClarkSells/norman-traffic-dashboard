@@ -36,5 +36,8 @@ export function addCollisionsLayer(map, collisions, state) {
 }
 
 export function updateCollisions(map, state) {
-  for (const id of ["collisions-heat", "collisions-dots"]) if (map.getLayer(id)) map.setFilter(id, yearFilter(state));
+  for (const id of ["collisions-heat", "collisions-dots"]) if (map.getLayer(id)) {
+    map.setFilter(id, yearFilter(state));
+    map.setLayoutProperty(id, "visibility", state.crashOverlay ? "visible" : "none");
+  }
 }

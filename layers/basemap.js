@@ -16,6 +16,7 @@ export function tuneBasemap(map, theme) {
   }
   const hidden = [];
   for (const l of style.layers || []) {
+    if (theme === "light" && l.type === "background") map.setPaintProperty(l.id, "background-color", "#f6f3eb");
     if (l.type !== "symbol") continue;
     const sl = l["source-layer"];
     if (sl && HIDE_SOURCE_LAYERS.has(sl)) { map.setLayoutProperty(l.id, "visibility", "none"); hidden.push(l.id); }

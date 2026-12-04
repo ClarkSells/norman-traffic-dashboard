@@ -26,9 +26,9 @@ export function renderLegend(el, state) {
     <div class="keys">
       <div class="row"><span class="width-key" aria-hidden="true"><i style="height:2px"></i><i style="height:4px"></i><i style="height:7px"></i></span><span>thicker line, more vehicles per day (VPD)</span></div>
       <div class="row"><span class="dash" aria-hidden="true"></span><span>on a ward boundary, listed in both wards</span></div>
-      <div class="row"><span class="dot" style="background:${COLLISION_COLORS.assigned}" aria-hidden="true"></span><span>crash assigned to a segment</span></div>
+      ${state.crashOverlay ? `<div class="row"><span class="dot" style="background:${COLLISION_COLORS.assigned}" aria-hidden="true"></span><span>crash assigned to a segment</span></div>
       <div class="row"><span class="dot" style="background:${COLLISION_COLORS.on_road_no_segment}" aria-hidden="true"></span><span>crash not on a counted segment</span></div>
-      <div class="row"><span class="heat" style="background:linear-gradient(90deg, rgba(134,182,239,0), ${BLUE_RAMP[1]}, ${BLUE_RAMP[4]})" aria-hidden="true"></span><span>crash density when zoomed out</span></div>
+      <div class="row"><span class="heat" style="background:linear-gradient(90deg, rgba(134,182,239,0), ${BLUE_RAMP[1]}, ${BLUE_RAMP[4]})" aria-hidden="true"></span><span>crash density when zoomed out</span></div>` : ""}
     </div>`;
 }
 

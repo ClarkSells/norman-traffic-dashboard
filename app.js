@@ -1,5 +1,5 @@
 import { CENTER, MAPBOX_TOKEN, STYLES, ZOOM } from "./config.js";
-import { applyState, getRaw, loadAll } from "./data.js";
+import { applyState, getRaw, loadAll, rankedRows } from "./data.js";
 import { tuneBasemap } from "./layers/basemap.js";
 import { addCollisionsLayer, updateCollisions } from "./layers/collisions.js";
 import { addPointsLayer, setPointHover, setPointsTheme } from "./layers/points.js";
@@ -9,7 +9,7 @@ import { initHelp } from "./ui/help.js";
 import { initLegend, renderLegend } from "./ui/legend.js";
 import { hideLoading, initLoading, showLoadError } from "./ui/loading.js";
 import { clampPatchYears, highlightRow, initControls, initPanelToggle, renderTable, syncControls } from "./ui/panel.js";
-import { attachPopup } from "./ui/popup.js";
+import { attachPopup, popupFor } from "./ui/popup.js";
 import { hideTooltip, showTooltip, tooltipHtml } from "./ui/tooltip.js";
 import { deriveProps } from "./data.js";
 import { getState, setState, subscribe } from "./state.js";
@@ -87,15 +87,19 @@ function flyToSegment(locId, override = {}) {
   map.easeTo({ center: cam.center, zoom: override.zoom != null ? override.zoom : Math.min(cam.zoom, opts.maxZoom), pitch: override.pitch != null ? override.pitch : opts.pitch, bearing: opts.bearing, duration: opts.duration });
 }
 
+function fitWards(features, duration) {
+  const bounds = new mapboxgl.LngLatBounds();
+  for (const { geometry } of features) {
+    const polygons = geometry.type === "MultiPolygon" ? geometry.coordinates : [geometry.coordinates];
+    for (const polygon of polygons) for (const point of polygon[0]) bounds.extend(point);
+  }
+  if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: { top: 35, right: 42, bottom: innerWidth < 768 ? 160 : 45, left: 35 }, pitch: 0, bearing: 0, duration });
+}
+
 function flyToWard(ward) {
   const f = getRaw().wards.features.find(x => x.properties.Ward_num === ward);
   const reduced = getState().reducedMotion;
-  if (!f) { map.flyTo(resetCameraOptions(CENTER, ZOOM, reduced)); return; }
-  const b = new mapboxgl.LngLatBounds();
-  f.geometry.coordinates[0].forEach(c => b.extend(c));
-  const { fit, settle } = wardCameraOptions(reduced);
-  map.fitBounds(b, fit);
-  if (settle.duration > 0) map.once("moveend", () => { if (getState().ward === ward) map.easeTo(settle); });
+  fitWards(f ? [f] : getRaw().wards.features, reduced ? 0 : 550);
 }
 
 let popup = null;
@@ -124,14 +128,14 @@ function applyTourStep(step) {
 
 function selectSegment(locId, { fly = true, openPopup = true } = {}) {
   setState({ selectedLocId: locId });
-  if (fly) flyToSegment(locId);
-  if (openPopup && popup) popup.open(locId);
+  if (fly && getState().ward == null) flyToSegment(locId);
+  if (openPopup && popup && (getState().ward == null || innerWidth < 768)) popup.open(locId);
 }
 
 function resetView() {
   setState({ ward: null, selectedLocId: null });
   if (popup) popup.remove();
-  map.flyTo(resetCameraOptions(CENTER, ZOOM, getState().reducedMotion));
+
 }
 
 // Status line: camera and counts, refreshed on every move (one write per frame at most) and every render.
@@ -157,6 +161,12 @@ function render(state, patch) {
   updateCollisions(map, state);
   renderLegend(document.getElementById("legend"), state);
   renderTable(state, (locId) => selectSegment(locId), { onHover: (locId) => setHover(map, locId) });
+  const inspector = document.getElementById("ward-road");
+  const id = state.ward == null ? null : state.selectedLocId || rankedRows(state)[0]?.loc_id;
+  const road = id && popupFor(id, state);
+  if (road && innerWidth >= 768 && !tour?.getState().active) popup?.remove();
+  inspector.hidden = !road;
+  inspector.innerHTML = road ? road.html : "";
   syncControls(state);
   updateStatus();
   if (patch && "ward" in patch) flyToWard(state.ward);
@@ -169,6 +179,7 @@ async function main() {
   await loadAll(setProgress);
   dataReady = true;
   initControls();
+  document.getElementById("crash-overlay").addEventListener("change", e => setState({ crashOverlay: e.target.checked }));
   addAllLayers();
   popup = attachPopup(map, (locId) => setState({ selectedLocId: locId }));
   initHelp(getRaw().summary && getRaw().summary.qa);
@@ -193,7 +204,7 @@ async function main() {
   const patch = clampPatchYears(rawPatch);
   if (patch.basemap) { const b = patch.basemap; delete patch.basemap; setBasemap(b); }
   if (Object.keys(patch).length) setState(patch); else render(getState(), {});
-  if (patch.ward != null) flyToWard(patch.ward);
+  if (patch.ward == null && !patch.selectedLocId && !tourStep) fitWards(getRaw().wards.features, 0);
   if (patch.selectedLocId) { flyToSegment(patch.selectedLocId); if (popup) popup.open(patch.selectedLocId); }
   if (tourStep) tour.dispatch({ type: "enter", total: steps.length, saved: snapshot(), index: tourStep - 1 });
   window.addEventListener("hashchange", () => {
