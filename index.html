@@ -15,10 +15,6 @@
     body[data-view="presentation"] > :is(.layout,.ward-bar,.progress),
     body[data-view="presentation"] .subtitle,
     body[data-view="presentation"] .map-tools { display:none; }
-    body[data-view="map"] #layout { grid-template-columns:1fr; }
-    body[data-view="map"] #panel-toggle, body[data-view="map"] #panel { display:none; }
-    body[data-view="map"] #map { grid-column:1; grid-row:1; }
-    body[data-view="map"] .status-line { left:12px; }
     @media(max-width:850px) { .topbar { flex-wrap:wrap; } .topbar-right { flex-wrap:wrap; margin-left:0; } }
     .city-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
     .city-actions a, #annual-guide a { text-decoration:none; }
@@ -28,38 +24,49 @@
     #annual-guide h2 { margin:.35em 0; line-height:1.15; }
     #annual-guide ol { padding-left:1.4em; }
     #annual-guide li { margin:.8em 0; }
+      .map-dock { position:absolute; top:12px; left:12px; z-index:3; display:flex; align-items:flex-start; gap:5px; }
+    .map-dock > .btn,.map-dock summary { background:var(--surface-raised); box-shadow:var(--shadow); }
+    .map-dock #basemap-toggle[aria-pressed="true"] { background:#172c44; color:white; border-color:#90b9de; }
+    .map-dock .ward-bar { position:absolute; top:calc(100% + 5px); left:0; width:210px; padding:12px; background:var(--surface-raised); border:1px solid var(--hairline); box-shadow:var(--shadow); }
+    .map-dock .ward-bar .control { display:grid; gap:8px; }
+    .map-dock .ward-bar .control-label { display:block; }
+    .map-dock .ward-bar .wards { display:grid; grid-template-columns:repeat(3,1fr); }
+    .map-dock .ward-bar .wards button { min-width:0; }
+    #annual-guide-open { background:#172c44; color:white; font-weight:650; }
+    #dataset-demo { width:min(28rem,92vw); padding:24px; border:1px solid #cbd5df; border-radius:10px; color:#172c44; background:white; }
+    #dataset-demo::backdrop { background:rgb(12 27 43 / .65); }
+    #dataset-demo h2 { margin:6px 0 16px; }
+    #dataset-demo select { display:block; width:100%; padding:10px; margin:6px 0; font:inherit; }
+    #dataset-demo p { margin:14px 0; line-height:1.45; }
+    #dataset-demo form { float:right; }
+    @media(min-width:901px), (min-width:768px) and (min-height:501px) {
+      .layout.presenting.tour-panel .map-dock { left:calc(var(--panel-w) + 12px); }
+      .layout.presenting.tour-panel .tour-card { left:calc(var(--panel-w) + 12px); max-width:calc(100% - var(--panel-w) - 24px); }
+    }
+    @media(max-width:767px) { .layout.presenting.tour-panel .tour-card { top:64px; } }
+    .layout.presenting .tour-dots { display:none; }
+    @media(max-width:767px), (max-height:500px) and (max-width:900px) {
+      .layout .legend { top:66px; }
+      .map-dock { top:8px; left:8px; }
+      .map-dock .btn { padding-inline:8px; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <div class="title">Norman street priorities</div>
-      <div class="subtitle">Pick a ward, then select a road to inspect its ranking.</div>
+      <div class="subtitle">City of Norman · Group 6 case competition</div>
     </div>
     <div class="topbar-right">
       <nav class="view-switch" aria-label="Site views">
         <button class="btn" type="button" data-view="dashboard" aria-pressed="true">Dashboard</button>
-        <button class="btn" type="button" data-view="map" aria-pressed="false">Map</button>
+        <button id="present-toggle" class="btn" type="button" aria-pressed="false">Map tour</button>
         <button class="btn" type="button" data-view="presentation" aria-pressed="false">Presentation</button>
       </nav>
-      <button id="present-toggle" class="btn map-tools" type="button" aria-pressed="false">Map tour</button>
-      <button id="panel-toggle" class="btn panel-toggle map-tools" type="button" aria-expanded="true" aria-controls="panel">Hide list</button>
-      <button id="basemap-toggle" class="btn map-tools" type="button" aria-pressed="false">Satellite</button>
-    </div>
+</div>
   </header>
-  <nav class="ward-bar" aria-label="Ward selection"><div class="control"><span class="control-label" id="ward-label">Ward</span>
-          <div class="segmented wards" id="ward-toggle" role="group" aria-labelledby="ward-label">
-            <button type="button" data-ward="" class="active" aria-pressed="true">All</button>
-            <button type="button" data-ward="1" aria-pressed="false">W1</button>
-            <button type="button" data-ward="2" aria-pressed="false">W2</button>
-            <button type="button" data-ward="3" aria-pressed="false">W3</button>
-            <button type="button" data-ward="4" aria-pressed="false">W4</button>
-            <button type="button" data-ward="5" aria-pressed="false">W5</button>
-            <button type="button" data-ward="6" aria-pressed="false">W6</button>
-            <button type="button" data-ward="7" aria-pressed="false">W7</button>
-            <button type="button" data-ward="8" aria-pressed="false">W8</button>
-          </div>
-        </div></nav>
+
   <div class="progress indeterminate" id="progress" role="progressbar" aria-label="Loading data" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="progress-fill"></div></div>
   <main class="layout" id="layout">
     <aside class="panel" id="panel" aria-label="Briefing">
@@ -72,7 +79,7 @@
           <button id="help-toggle" class="btn small" type="button" aria-expanded="false" aria-controls="help-box">How to read this</button>
           <button id="reset-view" class="btn small" type="button">Reset view</button>
         </div>
-        <div class="city-actions"><button class="btn small" type="button" id="annual-guide-open" aria-haspopup="dialog" aria-controls="annual-guide">Read me</button><a class="btn small" href="https://colab.research.google.com/drive/17f-030Qfr0NXv_DjT-LHMfhOF8gzS6Ip?usp=sharing" target="_blank" rel="noopener">Open Colab <span aria-hidden="true">↗</span></a></div>
+        <div class="city-actions"><button id="dataset-open" class="btn small" type="button" aria-haspopup="dialog">Dataset demo</button><button class="btn small" type="button" id="annual-guide-open" aria-haspopup="dialog" aria-controls="annual-guide">Staff README · Annual update</button><a class="btn small" href="https://colab.research.google.com/drive/17f-030Qfr0NXv_DjT-LHMfhOF8gzS6Ip?usp=sharing" target="_blank" rel="noopener">Open Colab <span aria-hidden="true">↗</span></a></div>
       </header>
       <section class="help" id="help-box" tabindex="-1" hidden></section>
       <section id="ward-road" class="ward-road" aria-label="Road details" hidden></section>
@@ -118,6 +125,25 @@
       </section>
     </aside>
     <div id="map"></div>
+    <div class="map-dock" aria-label="Map controls">
+      <details id="ward-picker"><summary class="btn">Wards <span id="ward-current">· All</span></summary>
+        <nav class="ward-bar" aria-label="Ward selection"><div class="control"><span class="control-label" id="ward-label">Council wards</span>
+          <div class="segmented wards" id="ward-toggle" role="group" aria-labelledby="ward-label">
+            <button type="button" data-ward="" class="active" aria-pressed="true">All</button>
+            <button type="button" data-ward="1" aria-pressed="false">W1</button>
+            <button type="button" data-ward="2" aria-pressed="false">W2</button>
+            <button type="button" data-ward="3" aria-pressed="false">W3</button>
+            <button type="button" data-ward="4" aria-pressed="false">W4</button>
+            <button type="button" data-ward="5" aria-pressed="false">W5</button>
+            <button type="button" data-ward="6" aria-pressed="false">W6</button>
+            <button type="button" data-ward="7" aria-pressed="false">W7</button>
+            <button type="button" data-ward="8" aria-pressed="false">W8</button>
+          </div>
+        </div></nav>
+      </details>
+      <button id="basemap-toggle" class="btn map-tools" type="button" aria-pressed="false" title="Toggle satellite imagery">Satellite layer</button>
+      <button id="panel-toggle" class="btn panel-toggle map-tools" type="button" aria-expanded="true" aria-controls="panel">Hide list</button>
+    </div>
     <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
     <div class="status-line" id="status-line" aria-live="off"></div>
     <div class="legend" id="legend"></div>
@@ -143,9 +169,19 @@
       </div>
     </div>
   </main>
+  <dialog id="dataset-demo" aria-labelledby="dataset-title">
+    <form method="dialog"><button class="btn small">Close</button></form>
+    <div class="eyebrow">Presentation demo</div>
+    <h2 id="dataset-title">Annual datasets</h2>
+    <label for="edition">Reporting edition</label>
+    <select id="edition"><option value="current">Current release · Published data</option><option value="2027">FY 2027 · Placeholder</option><option value="2028">FY 2028 · Placeholder</option></select>
+    <p role="status" id="edition-status">The dashboard displays the published traffic counts and crash rankings.</p>
+    <button class="btn" id="import-demo" type="button">Import dataset (demo)</button>
+    <p role="status" id="import-status"></p>
+  </dialog>
   <dialog id="annual-guide" aria-labelledby="annual-guide-title">
     <form method="dialog"><button class="btn small" autofocus>Close</button></form>
-    <div class="eyebrow">City of Norman · Staff guide</div>
+    <div class="eyebrow">City of Norman · Staff README</div>
     <h2 id="annual-guide-title">Update the ward rankings for a new year</h2>
     <p>The notebook keeps the highest traffic count at each location, compares it with road capacity and matches police crashes to arterial segments. Each ward gets three lists ranked by congestion, collision count and the sum of those two ranks.</p>
     <ol>
@@ -160,11 +196,28 @@
   <script>document.getElementById('annual-guide-open').addEventListener('click', () => document.getElementById('annual-guide').showModal());</script>
   <iframe id="deck-view" title="Group 6 presentation" allowfullscreen hidden></iframe>
   <script>
+    const byId = id => document.getElementById(id);
+    byId('dataset-open').onclick = () => byId('dataset-demo').showModal();
+    byId('edition').onchange = e => {
+      const year = e.target.value;
+      byId('edition-status').textContent = year === 'current'
+        ? 'The dashboard displays the published traffic counts and crash rankings.'
+        : 'FY ' + year + ' preview · No dataset loaded. After staff publish this edition, its ward rankings would appear here. The map currently shows the published release.';
+      byId('import-status').textContent = '';
+    };
+    byId('import-demo').onclick = () => { byId('import-status').textContent = 'Demo only. No file was uploaded. Follow the staff README to prepare and publish a new edition.'; };
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#ward-picker') || e.target.closest('[data-ward]')) byId('ward-picker').open = false;
+    });
+    byId('present-toggle').addEventListener('click', () => {
+      if (!byId('deck-view').hidden) document.querySelector('[data-view="dashboard"]').click();
+    });
     const deckFrame = document.getElementById('deck-view');
-    const viewButtons = document.querySelectorAll('.view-switch button');
+    const viewButtons = document.querySelectorAll('.view-switch button[data-view]');
     for (const button of viewButtons) {
       button.addEventListener('click', () => {
         const view = button.dataset.view;
+        if (!document.getElementById('tour').hidden) document.getElementById('tour-exit').click();
         document.body.dataset.view = view;
         for (const item of viewButtons) item.setAttribute('aria-pressed', String(item === button));
         deckFrame.hidden = view !== 'presentation';

@@ -55,6 +55,11 @@ export function initTourPlayer(opts) {
     put("tour-step", `${s.index + 1} of ${s.total}`); put("tour-title", step.title); put("tour-caption", step.caption);
     const dots = el("tour-dots"); if (dots) dots.innerHTML = dotsHtml(s.index, s.total);
     const prev = el("tour-prev"), next = el("tour-next"); if (prev) prev.disabled = s.index === 0; if (next) next.disabled = s.index === s.total - 1;
+    if (next) {
+      const label = opts.steps[s.index + 1]?.guide ? "Open staff README" : "Next";
+      next.textContent = label;
+      next.setAttribute("aria-label", label);
+    }
     const auto = el("tour-autoplay"); if (auto) { auto.checked = s.autoplay; auto.setAttribute("aria-checked", String(s.autoplay)); }
     if (layout && layout.classList) layout.classList.toggle("tour-panel", !!step.showPanel);
   };
