@@ -516,11 +516,11 @@ long["rank_aggregate"] = long.groupby("ward").rank_sum.rank(method="min")</pre>
 </section>
 
 <section class="slide" data-time="0:55" data-sec="Dashboard" data-who="Clark" data-notes="Live dashboard. Pick a ward, click a segment, read the proof on the right. Colours follow the combined list.">
- <div class="row" style="justify-content:space-between;align-items:flex-end"><div><p class="kick">Dashboard</p><h2 style="margin:0">Pick a ward, click a road</h2></div><div class="btns" id="dashWards"></div></div>
- <div class="grid" style="grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:26px;margin-top:18px;height:600px">
-  <div class="mapbox" id="mapDash"></div>
-  <div class="card detail" id="dashDetail"></div>
+ <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:12px">
+  <h2 style="font-size:36px;margin:0">Explore the ward rankings</h2>
+  <button class="ctl" id="finishDemo" type="button">Continue to next slide &rarr;</button>
  </div>
+ <iframe id="liveDashboard" title="Interactive Norman street priorities dashboard" style="width:100%;flex:1;min-height:0;border:1px solid #c9ced5;border-radius:10px;background:white"></iframe>
 </section>
 
 <section class="slide" data-time="0:45" data-sec="Dashboard" data-who="Clark" data-notes="Replication, the City's fourth ask. New files in, Run all, everything rebuilds. Settings are one cell. Then thank the judges.">
@@ -714,15 +714,27 @@ function lists(){wardBtns($('#listWards'),lW,w=>{lW=w;lists();});
  $('#leaders').innerHTML=[1,2,3,4,5,6,7,8].map(w=>{const L=byW(w).filter(r=>r.rank===1);return `<div style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><b style="color:var(--crimson)">W${w}</b><div style="font-size:15px">${L.map(r=>`<b>${esc(clean(r.n))}</b> <span class="tiny">${esc(ends(r))}</span>`).join('<br>')}${L.length>1?' <span class="pill">tie</span>':''}</div></div>`;}).join('');}
 lists();
 
-/* dashboard */
-let dW=2,dSel='52500-176';
-function detail(){const r=R.find(x=>x.w===dW&&x.id===dSel)||sortW(dW,'rank')[0];dSel=r.id;const n=byW(dW).filter(x=>x.rank!=null).length;
- $('#dashDetail').innerHTML=`<p class="kick" style="margin:0">Ward ${dW} &middot; segment ${esc(r.id)}</p><h3 style="font-size:28px;margin-top:4px">${esc(clean(r.n))}</h3><p style="color:var(--mute)">${esc(ends(r))}</p>
- <dl><dt>Highest daily count</dt><dd>${fmt(r.vol)}</dd><dt>Lanes (aerial check)</dt><dd>${r.lanes??'—'}</dd><dt>LOS C capacity</dt><dd>${fmt(Math.round(r.cap))}</dd><dt>v/c</dt><dd>${dec(r.vc)}</dd><dt>Crashes 2016 to 2025</dt><dd>${fmt(r.cr)}</dd><dt>Length</dt><dd>${r.length?r.length.toFixed(2)+' mi':'—'}</dd></dl>
- <div class="eq" style="margin-top:18px;gap:10px"><div class="t" style="min-width:0;padding:10px 14px"><b style="font-size:34px">${rk(r.rv)}</b><span>v/c</span></div><div class="op" style="font-size:30px">+</div><div class="t" style="min-width:0;padding:10px 14px"><b style="font-size:34px">${rk(r.rc)}</b><span>crashes</span></div><div class="op" style="font-size:30px">=</div><div class="t res" style="min-width:0;padding:10px 14px"><b style="font-size:34px">${rk(r.rank)}</b><span>of ${n}</span></div></div>
- ${r.rank==null?'<p class="tiny" style="margin-top:10px">Combined rank held back: the map line needs endpoint review, so crashes are not credited. Blank, not zero.</p>':''}
- <div class="legend"><span><i style="background:#841617"></i>Top 3 combined</span><span><i style="background:#2b3f86"></i>#4 to #10</span><span><i style="background:#7c8496"></i>Below #10</span><span><i style="background:#f2b705"></i>Selected</span></div>`;}
-function dash(){wardBtns($('#dashWards'),dW,w=>{dW=w;dSel=sortW(w,'rank')[0].id;dash();});detail();drawMap($('#mapDash'),{ward:dW,zoom:true,mode:'rank',sel:dSel,click:id=>{dSel=id;dash();},label:'Ward '+dW+' segments by combined rank'});}
+/* Live dashboard */
+const demo = $('#liveDashboard');
+$('#finishDemo').onclick = () => {
+ go(cur + 1);
+ $('#bNext').focus();
+};
+demo.addEventListener('load', () => {
+ const doc = demo.contentDocument;
+ if (!doc) return;
+ doc.querySelector('.view-switch')?.remove();
+ doc.addEventListener('keydown', e => {
+  if (e.key !== 'PageDown' || e.target.closest('input,select,textarea,[contenteditable="true"]')) return;
+  e.preventDefault();
+  $('#finishDemo').click();
+ });
+});
+function dash(){
+ if (!demo.hasAttribute('src')) {
+  demo.src = 'index.html#ward=' + lW + '&metric=combined&los=C&years=2021-2025';
+ }
+}
 
 let sW=2;function seg(){wardBtns($('#segWards'),sW,w=>{sW=w;seg();});drawMap($('#mapSeg'),{ward:sW,label:'Ward '+sW+' and its segments'});}
 function maps(){
@@ -765,7 +777,6 @@ stagger('.normalize-steps>.card',1.6,.2);
 stagger('.audit-checks>.step',.78,.15);
 stagger('.funnel .fb',.47,.15);
 function go(i,push=true){
- if(cur===14 && i===15){dW=lW;dSel=sortW(lW,lK)[0].id;}
  $('#stage').style.setProperty('--arrival',i<cur?'-8px':'8px');
  cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));const s=S[cur];
  $$('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s.dataset.sec));$('#count').textContent=`${String(cur+1).padStart(2,'0')} / Group 406`;
