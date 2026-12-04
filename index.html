@@ -20,6 +20,14 @@
     body[data-view="map"] #map { grid-column:1; grid-row:1; }
     body[data-view="map"] .status-line { left:12px; }
     @media(max-width:850px) { .topbar { flex-wrap:wrap; } .topbar-right { flex-wrap:wrap; margin-left:0; } }
+    .city-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .city-actions a, #annual-guide a { text-decoration:none; }
+    #annual-guide { box-sizing:border-box; width:min(38rem,94vw); max-height:86vh; overflow:auto; padding:clamp(18px,4vw,32px); border:1px solid #cbd5df; border-radius:12px; background:#fff; color:#172c44; line-height:1.5; }
+    #annual-guide::backdrop { background:rgb(12 27 43 / .65); }
+    #annual-guide form { float:right; margin-left:1rem; }
+    #annual-guide h2 { margin:.35em 0; line-height:1.15; }
+    #annual-guide ol { padding-left:1.4em; }
+    #annual-guide li { margin:.8em 0; }
   </style>
 </head>
 <body>
@@ -64,6 +72,7 @@
           <button id="help-toggle" class="btn small" type="button" aria-expanded="false" aria-controls="help-box">How to read this</button>
           <button id="reset-view" class="btn small" type="button">Reset view</button>
         </div>
+        <div class="city-actions"><button class="btn small" type="button" id="annual-guide-open" aria-haspopup="dialog" aria-controls="annual-guide">Read me</button><a class="btn small" href="https://colab.research.google.com/drive/17f-030Qfr0NXv_DjT-LHMfhOF8gzS6Ip?usp=sharing" target="_blank" rel="noopener">Open Colab <span aria-hidden="true">↗</span></a></div>
       </header>
       <section class="help" id="help-box" tabindex="-1" hidden></section>
       <section id="ward-road" class="ward-road" aria-label="Road details" hidden></section>
@@ -134,6 +143,21 @@
       </div>
     </div>
   </main>
+  <dialog id="annual-guide" aria-labelledby="annual-guide-title">
+    <form method="dialog"><button class="btn small" autofocus>Close</button></form>
+    <div class="eyebrow">City of Norman · Staff guide</div>
+    <h2 id="annual-guide-title">Update the ward rankings for a new year</h2>
+    <p>The notebook keeps the highest traffic count at each location, compares it with road capacity and matches police crashes to arterial segments. Each ward gets three lists ranked by congestion, collision count and the sum of those two ranks.</p>
+    <ol>
+      <li><strong>Prepare the inputs.</strong> Unzip a copy of the previous <code>norman_case_data.zip</code>. Keep the historical counts in <code>data/raw</code> and add the new workbook there, for example <code>ACOG FY27.xlsx</code>. Replace the police workbook with an export covering the full crash period you intend to rank.</li>
+      <li><strong>Check for changes.</strong> If ward boundaries changed, replace <code>data/gis/wards.geojson</code>. If a source column was renamed, map its new heading in <code>data/raw/source_columns.csv</code>. Rebuild the zip with <code>data/raw</code>, <code>data/gis</code> and <code>data/overrides</code> in their original locations.</li>
+      <li><strong>Set the reporting period.</strong> Open Colab and save a working copy. In §1.3 set <code>START_YEAR</code> and <code>END_YEAR</code> to the first and last complete crash years. For a ten-year window ending in 2026, enter 2017 and 2026. Confirm <code>CAPACITY_LOS</code> matches the dashboard comparison and update <code>COLLISIONS_XLSX</code> if the police filename changed.</li>
+      <li><strong>Run and review.</strong> Start a fresh Colab session, select <b>Runtime → Run all</b> and upload the updated zip when §1.2 prompts. Confirm the new count workbook appears. In §4.2 check new locations marked <code>city</code> against aerial imagery and record verified lanes in <code>data/overrides/lanes_review.xlsx</code>. Check flagged segment endpoints and crashes marked <code>REVIEW</code> in §7.5. Rerun after corrections.</li>
+      <li><strong>Save the results.</strong> Section 9.3 downloads a dated zip. Open <code>Ward_List_Review.xlsx</code> and spot-check the top roads across all eight wards against the previous run. Use the included CSV for Power BI. Archive the inputs, settings and outputs together. Updating the public dashboard requires a separate data refresh and deployment.</li>
+    </ol>
+    <a class="btn small" href="https://colab.research.google.com/drive/17f-030Qfr0NXv_DjT-LHMfhOF8gzS6Ip?usp=sharing" target="_blank" rel="noopener">Open Colab <span aria-hidden="true">↗</span></a>
+  </dialog>
+  <script>document.getElementById('annual-guide-open').addEventListener('click', () => document.getElementById('annual-guide').showModal());</script>
   <iframe id="deck-view" title="Group 6 presentation" allowfullscreen hidden></iframe>
   <script>
     const deckFrame = document.getElementById('deck-view');
